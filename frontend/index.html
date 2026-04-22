@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHNOVA 2026 — National Technical Symposium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050a0e;
+            --surface: #0c1419;
+            --surface2: #111d24;
+            --border: #1e3040;
+            --accent: #00e5ff;
+            --accent2: #ff3d71;
+            --accent3: #ffe600;
+            --text: #e8f4f8;
+            --muted: #5a8a9f;
+            --success: #00c48c;
+            --warning: #ffaa00;
+            --free: #00c48c;
+            --paid: #ffaa00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .glow-orb.teal {
+            width: 600px;
+            height: 600px;
+            background: var(--accent);
+            top: -200px;
+            right: -200px;
+            animation: drift 12s ease-in-out infinite;
+        }
+
+        .glow-orb.red {
+            width: 400px;
+            height: 400px;
+            background: var(--accent2);
+            bottom: -100px;
+            left: -100px;
+            animation: drift 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(40px, 30px); }
+        }
+
+        #app {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: rgba(12, 20, 25, 0.95);
+            border-right: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            padding: 28px 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-logo .brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .sidebar-logo .sub {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+            margin-top: 4px;
+        }
+
+        .nav-section {
+            padding: 20px 24px 8px;
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--muted);
+            border-left: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(0, 229, 255, 0.05);
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+            border-left-color: var(--accent);
+            background: rgba(0, 229, 255, 0.08);
+        }
+
+        .nav-item .badge {
+            margin-left: auto;
+            background: var(--accent2);
+            color: #fff;
+            font-size: 10px;
+            font-family: 'Space Mono', monospace;
+            padding: 1px 6px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 64px;
+            background: rgba(12, 20, 25, 0.8);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .page-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 2px;
+            color: var(--text);
+            flex: 1;
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 2px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: #33ebff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--bg);
+        }
+
+        .btn-success:hover {
+            background: #00e0a0;
+            transform: translateY(-1px);
+        }
+
+        .btn-free {
+            background: var(--free);
+            color: var(--bg);
+        }
+
+        .btn-free:hover {
+            background: #00e0a0;
+            transform: translateY(-1px);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 6px 14px;
+            gap: 8px;
+            width: 260px;
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 13px;
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .view {
+            display: none;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 24px;
+            position: relative;
+            transition: border-color 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            border-color: var(--muted);
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 12px;
+        }
+
+        .stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            line-height: 1;
+            color: var(--text);
+            letter-spacing: 2px;
+        }
+
+        .stat-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 40px;
+            opacity: 0.06;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .widget {
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .widget-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .widget-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: var(--text);
+        }
+
+        .widget-body {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-live {
+            background: rgba(255, 61, 113, 0.2);
+            color: #ff3d71;
+            border: 1px solid rgba(255, 61, 113, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .status-upcoming {
+            background: rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+            border: 1px solid rgba(0, 229, 255, 0.3);
+        }
+
+        .status-completed {
+            background: rgba(0, 196, 140, 0.2);
+            color: #00c48c;
+            border: 1px solid rgba(0, 196, 140, 0.3);
+        }
+
+        .status-paid {
+            background: rgba(0, 196, 140, 0.2);
+            color: #00c48c;
+            border: 1px solid rgba(0, 196, 140, 0.3);
+        }
+
+        .status-pending {
+            background: rgba(255, 170, 0, 0.2);
+            color: #ffaa00;
+            border: 1px solid rgba(255, 170, 0, 0.3);
+        }
+
+        .price-free {
+            color: var(--free);
+            font-weight: bold;
+        }
+
+        .price-paid {
+            color: var(--paid);
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Event Cards */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .event-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 24px;
+            transition: all 0.25s;
+            border-radius: 4px;
+        }
+
+        .event-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .event-category {
+            font-size: 9px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 1.5px;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+
+        .event-meta {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .event-meta span {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .event-price {
+            font-size: 18px;
+            margin: 10px 0;
+            padding: 8px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .event-price.free {
+            background: rgba(0, 196, 140, 0.1);
+            color: var(--free);
+            border: 1px solid rgba(0, 196, 140, 0.3);
+        }
+
+        .event-price.paid {
+            background: rgba(255, 170, 0, 0.1);
+            color: var(--paid);
+            border: 1px solid rgba(255, 170, 0, 0.3);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--surface2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            transition: width 1s ease;
+        }
+
+        .event-footer {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .prize-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            color: var(--accent3);
+            letter-spacing: 1px;
+        }
+
+        .register-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .register-btn.free {
+            background: var(--free);
+            color: var(--bg);
+        }
+
+        .register-btn.paid {
+            background: var(--paid);
+            color: var(--bg);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .register-btn:disabled {
+            background: var(--muted);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Filter Chips */
+        .filter-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 6px 16px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-size: 11px;
+            font-family: 'Space Mono', monospace;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.15s;
+        }
+
+        .filter-chip.active,
+        .filter-chip:hover {
+            background: rgba(0, 229, 255, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .events-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* Tables */
+        .table-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            border-radius: 4px;
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            background: var(--surface2);
+        }
+
+        td {
+            padding: 12px 16px;
+            font-size: 13px;
+            color: var(--text);
+            border-top: 1px solid rgba(30, 48, 64, 0.5);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 14, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            width: 550px;
+            max-width: 90vw;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+
+        .modal-top {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 24px;
+            color: var(--accent);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .modal-close:hover {
+            color: var(--accent2);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-row {
+            margin-bottom: 20px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 8px;
+        }
+
+        .form-row input, .form-row select {
+            width: 100%;
+            padding: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 4px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .form-row input:focus, .form-row select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-row select option {
+            background: var(--surface2);
+        }
+
+        .payment-summary {
+            background: var(--surface2);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .payment-summary p {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+        }
+
+        .free-registration-note {
+            background: rgba(0, 196, 140, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .form-footer {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: 12px 20px;
+            font-size: 13px;
+            min-width: 280px;
+            animation: toastIn 0.3s ease;
+            border-radius: 2px;
+        }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 10px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .payment-method:hover, .payment-method.selected {
+            border-color: var(--accent);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        .receipt {
+            background: var(--surface2);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .receipt h4 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .events-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+            }
+            .hamburger {
+                display: block;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+            .content {
+                padding: 16px;
+            }
+            .topbar {
+                padding: 0 16px;
+            }
+            .search-box {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-orb teal"></div>
+    <div class="glow-orb red"></div>
+
+    <div id="app">
+        <!-- SIDEBAR -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="brand">TECHNOVA</div>
+                <div class="sub">National Symposium · 2026</div>
+            </div>
+            
+            <div class="nav-section">Core</div>
+            <div class="nav-item active" data-view="dashboard">
+                <span class="icon">⬡</span> Dashboard
+            </div>
+            <div class="nav-item" data-view="events">
+                <span class="icon">◈</span> Events
+            </div>
+            <div class="nav-item" data-view="students">
+                <span class="icon">◎</span> Students
+                <span class="badge" id="studentBadge">0</span>
+            </div>
+            <div class="nav-item" data-view="registrations">
+                <span class="icon">◻</span> Registrations
+            </div>
+            <div class="nav-item" data-view="payments">
+                <span class="icon">💰</span> Payments
+                <span class="badge" id="paymentBadge">0</span>
+            </div>
+            <div class="nav-item" data-view="results">
+                <span class="icon">◆</span> Results
+            </div>
+            
+            <div class="sidebar-footer">
+                <div>TECHNOVA 2026</div>
+                <div style="margin-top:4px; color: var(--success);">● SYSTEM ACTIVE</div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+            <div class="topbar">
+                <button class="hamburger" onclick="toggleSidebar()">☰</button>
+                <div class="page-title" id="pageTitle">DASHBOARD</div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search events/students..." id="globalSearch">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <!-- Dashboard View -->
+                <div class="view active" id="view-dashboard">
+                    <div class="stats-grid" id="statsGrid"></div>
+                    <div class="dash-grid">
+                        <div class="widget">
+                            <div class="widget-header">
+                                <div class="widget-title">🔥 POPULAR EVENTS</div>
+                            </div>
+                            <div class="widget-body" id="popularEvents"></div>
+                        </div>
+                        <div class="widget">
+                            <div class="widget-header">
+                                <div class="widget-title">💰 RECENT PAYMENTS</div>
+                            </div>
+                            <div class="widget-body" id="recentPayments"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Events View -->
+                <div class="view" id="view-events">
+                    <div class="events-header">
+                        <div id="eventsCount"></div>
+                        <div class="filter-group">
+                            <button class="filter-chip active" onclick="filterEventsByStatus('all', this)">All Events</button>
+                            <button class="filter-chip" onclick="filterEventsByStatus('Live', this)">🔴 Live</button>
+                            <button class="filter-chip" onclick="filterEventsByStatus('Upcoming', this)">📅 Upcoming</button>
+                            <button class="filter-chip" onclick="filterEventsByStatus('Completed', this)">✅ Completed</button>
+                            <button class="filter-chip" onclick="filterEventsByPrice('free', this)">🆓 Free</button>
+                            <button class="filter-chip" onclick="filterEventsByPrice('paid', this)">💰 Paid</button>
+                        </div>
+                    </div>
+                    <div class="events-grid" id="eventsGrid"></div>
+                </div>
+
+                <!-- Students View -->
+                <div class="view" id="view-students">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">👨‍🎓 REGISTERED STUDENTS</div>
+                            <div id="studentCount"></div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>NAME</th><th>COLLEGE</th><th>DEPARTMENT</th><th>EMAIL</th><th>PHONE</th></tr>
+                            </thead>
+                            <tbody id="studentsTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Registrations View -->
+                <div class="view" id="view-registrations">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">📝 EVENT REGISTRATIONS</div>
+                            <div id="regCount"></div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>REG ID</th><th>STUDENT</th><th>COLLEGE</th><th>DEPARTMENT</th><th>EVENT</th><th>EVENT DATE</th><th>REGISTRATION DATE</th><th>AMOUNT</th></tr>
+                            </thead>
+                            <tbody id="registrationsTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Payments View -->
+                <div class="view" id="view-payments">
+                    <div class="table-container">
+                        <div class="table-header">
+                            <div class="table-title">💰 PAYMENT TRANSACTIONS</div>
+                            <div id="paymentCount"></div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr><th>TRX ID</th><th>STUDENT</th><th>EVENT</th><th>AMOUNT</th><th>METHOD</th><th>STATUS</th><th>DATE</th></tr>
+                            </thead>
+                            <tbody id="paymentsTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Results View -->
+                <div class="view" id="view-results">
+                    <div class="leaderboard" id="leaderboard"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Registration Modal -->
+    <div class="modal-overlay" id="freeRegisterModal">
+        <div class="modal">
+            <div class="modal-top">
+                <div class="modal-title">🎉 Free Registration</div>
+                <button class="modal-close" onclick="closeModal('freeRegisterModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="free-registration-note">
+                    <p>✨ This is a FREE event! ✨</p>
+                    <p style="margin-top: 10px;">No payment required. Just register and confirm your spot.</p>
+                </div>
+                <div class="payment-summary">
+                    <p><strong>Event:</strong> <span id="freeEventName"></span></p>
+                    <p><strong>Event Date:</strong> <span id="freeEventDate" style="color: var(--accent3);"></span></p>
+                    <p><strong>Registration Fee:</strong> <span style="color: var(--free);">FREE</span></p>
+                </div>
+                
+                <div class="form-row">
+                    <label>Student Name *</label>
+                    <input type="text" id="freeStudentName" placeholder="Enter your full name">
+                </div>
+                <div class="form-row">
+                    <label>Email Address *</label>
+                    <input type="email" id="freeEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-row">
+                    <label>College Name *</label>
+                    <input type="text" id="freeCollege" placeholder="Enter your college name">
+                </div>
+                <div class="form-row">
+                    <label>Department *</label>
+                    <select id="freeDepartment">
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Electronics & Communication">Electronics & Communication</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Chemical Engineering">Chemical Engineering</option>
+                        <option value="Biotechnology">Biotechnology</option>
+                        <option value="Aerospace Engineering">Aerospace Engineering</option>
+                        <option value="Instrumentation">Instrumentation</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Phone Number</label>
+                    <input type="text" id="freePhone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-row">
+                    <label>Registration Date *</label>
+                    <input type="date" id="freeRegistrationDate" value="">
+                </div>
+            </div>
+            <div class="form-footer">
+                <button class="btn btn-ghost" onclick="closeModal('freeRegisterModal')">CANCEL</button>
+                <button class="btn btn-free" onclick="processFreeRegistration()">CONFIRM REGISTRATION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <div class="modal-top">
+                <div class="modal-title">💰 Complete Payment</div>
+                <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <p><strong>Event:</strong> <span id="paymentEventName"></span></p>
+                    <p><strong>Event Date:</strong> <span id="paymentEventDate" style="color: var(--accent3);"></span></p>
+                    <p><strong>Amount:</strong> <span id="paymentAmount" style="color: var(--accent3); font-size: 24px;"></span></p>
+                </div>
+                
+                <div class="form-row">
+                    <label>Student Name *</label>
+                    <input type="text" id="paymentStudentName" placeholder="Enter your full name">
+                </div>
+                <div class="form-row">
+                    <label>Email Address *</label>
+                    <input type="email" id="paymentEmail" placeholder="Enter your email">
+                </div>
+                <div class="form-row">
+                    <label>College Name *</label>
+                    <input type="text" id="paymentCollege" placeholder="Enter your college name">
+                </div>
+                <div class="form-row">
+                    <label>Department *</label>
+                    <select id="paymentDepartment">
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Technology">Information Technology</option>
+                        <option value="Electronics & Communication">Electronics & Communication</option>
+                        <option value="Electrical Engineering">Electrical Engineering</option>
+                        <option value="Mechanical Engineering">Mechanical Engineering</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Chemical Engineering">Chemical Engineering</option>
+                        <option value="Biotechnology">Biotechnology</option>
+                        <option value="Aerospace Engineering">Aerospace Engineering</option>
+                        <option value="Instrumentation">Instrumentation</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Phone Number</label>
+                    <input type="text" id="paymentPhone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-row">
+                    <label>Registration Date *</label>
+                    <input type="date" id="paymentRegistrationDate" value="">
+                </div>
+                
+                <label>Select Payment Method</label>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="card" onclick="selectPaymentMethod('card')">
+                        💳 Credit/Debit Card
+                    </div>
+                    <div class="payment-method" data-method="upi" onclick="selectPaymentMethod('upi')">
+                        📱 UPI
+                    </div>
+                    <div class="payment-method" data-method="netbanking" onclick="selectPaymentMethod('netbanking')">
+                        🏦 Net Banking
+                    </div>
+                </div>
+                
+                <div id="paymentDetails" style="margin-top: 15px;"></div>
+            </div>
+            <div class="form-footer">
+                <button class="btn btn-ghost" onclick="closeModal('paymentModal')">CANCEL</button>
+                <button class="btn btn-success" onclick="processPayment()">PAY NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-top">
+                <div class="modal-title">✅ Registration Successful!</div>
+                <button class="modal-close" onclick="closeModal('successModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="receipt" id="receiptContent"></div>
+                <button class="btn btn-primary" onclick="downloadReceipt()" style="width: 100%; margin-top: 15px;">📥 Download Confirmation</button>
+            </div>
+            <div class="form-footer">
+                <button class="btn btn-primary" onclick="closeModal('successModal'); loadAllData();">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5001/api';
+
+        // Global state
+        let appData = {
+            students: [],
+            events: [],
+            registrations: [],
+            payments: [],
+            results: []
+        };
+        let currentView = 'dashboard';
+        let currentEventFilter = 'all';
+        let currentPriceFilter = 'all';
+        let selectedEventForRegistration = null;
+        let selectedPaymentMethod = 'card';
+        let currentReceipt = null;
+
+        // Set today's date as default for registration date inputs
+        const today = new Date().toISOString().split('T')[0];
+
+        // COMPLETE EVENT PRICING (BOTH FREE AND PAID EVENTS)
+        const eventPricing = {
+            // ========== PAID EVENTS ==========
+            'Code Storm': { amount: 500, type: 'paid' },
+            'Paper Blitz': { amount: 400, type: 'paid' },
+            'Web Development Workshop': { amount: 300, type: 'paid' },
+            'Circuit Rush': { amount: 450, type: 'paid' },
+            'Robo Wars': { amount: 600, type: 'paid' },
+            'AI Symposium': { amount: 550, type: 'paid' },
+            'Hackathon 2026': { amount: 500, type: 'paid' },
+            'Blockchain Workshop': { amount: 400, type: 'paid' },
+            'Cloud Computing Bootcamp': { amount: 350, type: 'paid' },
+            'Data Science Summit': { amount: 450, type: 'paid' },
+            'Cybersecurity Workshop': { amount: 400, type: 'paid' },
+            'IoT Workshop': { amount: 300, type: 'paid' },
+            
+            // ========== FREE EVENTS ==========
+            'Design Jam': { amount: 0, type: 'free' },
+            'Connexions': { amount: 0, type: 'free' },
+            'Tech Talk Series': { amount: 0, type: 'free' },
+            'Networking Night': { amount: 0, type: 'free' },
+            'Open Source Workshop': { amount: 0, type: 'free' },
+            'Career Guidance Session': { amount: 0, type: 'free' },
+            'Alumni Meet 2026': { amount: 0, type: 'free' },
+            'Startup Pitch Competition': { amount: 0, type: 'free' },
+            'Coding Bootcamp': { amount: 0, type: 'free' },
+            'Women in Tech Summit': { amount: 0, type: 'free' },
+            'Research Paper Writing Workshop': { amount: 0, type: 'free' },
+            'Soft Skills Training': { amount: 0, type: 'free' },
+            'Mock Interview Session': { amount: 0, type: 'free' },
+            'Resume Building Workshop': { amount: 0, type: 'free' },
+            'Git & GitHub Workshop': { amount: 0, type: 'free' },
+            'AI Ethics Discussion Panel': { amount: 0, type: 'free' },
+            'Project Exhibition': { amount: 0, type: 'free' },
+            'Innovation Challenge': { amount: 0, type: 'free' },
+            'Entrepreneurship Summit': { amount: 0, type: 'free' },
+            'Leadership Workshop': { amount: 0, type: 'free' },
+            'Python Workshop': { amount: 0, type: 'free' },
+            'React JS Workshop': { amount: 0, type: 'free' },
+            'Data Visualization Workshop': { amount: 0, type: 'free' }
+        };
+
+        // Complete FALLBACK EVENTS (in case backend has no data)
+        const fallbackEvents = [
+            // FREE EVENTS
+            { Event_ID: 1, Event_Name: 'Design Jam', Event_Type: 'Workshop', Status: 'Live', Date: '2026-04-18', Venue: 'Design Studio', Prize: 'Certificate', Max_Participants: 100, Current_Participants: 45 },
+            { Event_ID: 2, Event_Name: 'Connexions', Event_Type: 'Non-Technical', Status: 'Live', Date: '2026-04-18', Venue: 'Open Stage', Prize: 'Certificate', Max_Participants: 120, Current_Participants: 67 },
+            { Event_ID: 3, Event_Name: 'Tech Talk Series', Event_Type: 'Technical', Status: 'Live', Date: '2026-04-19', Venue: 'Auditorium', Prize: 'Certificate', Max_Participants: 150, Current_Participants: 89 },
+            { Event_ID: 4, Event_Name: 'Networking Night', Event_Type: 'Social', Status: 'Upcoming', Date: '2026-04-19', Venue: 'Banquet Hall', Prize: 'Certificate', Max_Participants: 200, Current_Participants: 45 },
+            { Event_ID: 5, Event_Name: 'Open Source Workshop', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-20', Venue: 'Computer Lab', Prize: 'Certificate', Max_Participants: 80, Current_Participants: 34 },
+            { Event_ID: 6, Event_Name: 'Career Guidance Session', Event_Type: 'Seminar', Status: 'Upcoming', Date: '2026-04-20', Venue: 'Seminar Hall', Prize: 'Certificate', Max_Participants: 100, Current_Participants: 56 },
+            { Event_ID: 7, Event_Name: 'Alumni Meet 2026', Event_Type: 'Networking', Status: 'Upcoming', Date: '2026-04-21', Venue: 'Convention Center', Prize: 'Certificate', Max_Participants: 150, Current_Participants: 78 },
+            { Event_ID: 8, Event_Name: 'Startup Pitch Competition', Event_Type: 'Competition', Status: 'Live', Date: '2026-04-18', Venue: 'Startup Hub', Prize: '₹10,000 Prize', Max_Participants: 50, Current_Participants: 32 },
+            { Event_ID: 9, Event_Name: 'Coding Bootcamp', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-22', Venue: 'Computer Lab', Prize: 'Certificate', Max_Participants: 60, Current_Participants: 41 },
+            { Event_ID: 10, Event_Name: 'Women in Tech Summit', Event_Type: 'Conference', Status: 'Upcoming', Date: '2026-04-23', Venue: 'Conference Hall', Prize: 'Certificate', Max_Participants: 80, Current_Participants: 53 },
+            { Event_ID: 11, Event_Name: 'Mock Interview Session', Event_Type: 'Training', Status: 'Live', Date: '2026-04-18', Venue: 'Interview Room', Prize: 'Certificate', Max_Participants: 40, Current_Participants: 28 },
+            { Event_ID: 12, Event_Name: 'Resume Building Workshop', Event_Type: 'Workshop', Status: 'Live', Date: '2026-04-18', Venue: 'Career Center', Prize: 'Certificate', Max_Participants: 60, Current_Participants: 44 },
+            { Event_ID: 13, Event_Name: 'Project Exhibition', Event_Type: 'Exhibition', Status: 'Live', Date: '2026-04-18', Venue: 'Exhibition Hall', Prize: 'Certificate', Max_Participants: 100, Current_Participants: 63 },
+            { Event_ID: 14, Event_Name: 'Leadership Workshop', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-28', Venue: 'Training Room', Prize: 'Certificate', Max_Participants: 50, Current_Participants: 38 },
+            
+            // PAID EVENTS
+            { Event_ID: 15, Event_Name: 'Code Storm', Event_Type: 'Technical', Status: 'Live', Date: '2026-04-18', Venue: 'Lab 1', Prize: '₹50,000', Max_Participants: 100, Current_Participants: 78 },
+            { Event_ID: 16, Event_Name: 'Paper Blitz', Event_Type: 'Paper Presentation', Status: 'Live', Date: '2026-04-18', Venue: 'Seminar Hall A', Prize: '₹25,000', Max_Participants: 80, Current_Participants: 52 },
+            { Event_ID: 17, Event_Name: 'Web Development Workshop', Event_Type: 'Workshop', Status: 'Live', Date: '2026-04-18', Venue: 'Computer Lab 2', Prize: '₹10,000', Max_Participants: 60, Current_Participants: 45 },
+            { Event_ID: 18, Event_Name: 'Circuit Rush', Event_Type: 'Technical', Status: 'Upcoming', Date: '2026-04-19', Venue: 'Electronics Lab', Prize: '₹30,000', Max_Participants: 50, Current_Participants: 38 },
+            { Event_ID: 19, Event_Name: 'Robo Wars', Event_Type: 'Technical', Status: 'Upcoming', Date: '2026-04-19', Venue: 'Ground Arena', Prize: '₹75,000', Max_Participants: 40, Current_Participants: 29 },
+            { Event_ID: 20, Event_Name: 'AI Symposium', Event_Type: 'Paper Presentation', Status: 'Upcoming', Date: '2026-04-20', Venue: 'Conference Hall', Prize: '₹40,000', Max_Participants: 60, Current_Participants: 44 },
+            { Event_ID: 21, Event_Name: 'Hackathon 2026', Event_Type: 'Technical', Status: 'Upcoming', Date: '2026-04-21', Venue: 'Main Auditorium', Prize: '₹100,000', Max_Participants: 120, Current_Participants: 89 },
+            { Event_ID: 22, Event_Name: 'Blockchain Workshop', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-22', Venue: 'Blockchain Lab', Prize: '₹15,000', Max_Participants: 50, Current_Participants: 36 },
+            { Event_ID: 23, Event_Name: 'Cloud Computing Bootcamp', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-23', Venue: 'Cloud Lab', Prize: '₹12,000', Max_Participants: 60, Current_Participants: 41 },
+            { Event_ID: 24, Event_Name: 'Data Science Summit', Event_Type: 'Paper Presentation', Status: 'Upcoming', Date: '2026-04-24', Venue: 'Seminar Hall B', Prize: '₹35,000', Max_Participants: 70, Current_Participants: 48 },
+            { Event_ID: 25, Event_Name: 'Cybersecurity Workshop', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-25', Venue: 'Security Lab', Prize: '₹18,000', Max_Participants: 40, Current_Participants: 27 },
+            { Event_ID: 26, Event_Name: 'IoT Workshop', Event_Type: 'Workshop', Status: 'Upcoming', Date: '2026-04-26', Venue: 'IoT Lab', Prize: '₹10,000', Max_Participants: 50, Current_Participants: 33 }
+        ];
+
+        // Helper function for API calls
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            const url = `${API_BASE_URL}${endpoint}`;
+            const options = {
+                method,
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            };
+            
+            if (data && (method === 'POST' || method === 'PUT')) {
+                options.body = JSON.stringify(data);
+            }
+            
+            try {
+                const response = await fetch(url, options);
+                const result = await response.json();
+                return result;
+            } catch (error) {
+                console.error('API Error:', error);
+                return { success: false, data: [] };
+            }
+        }
+
+        function toast(message, icon = '✅') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `${icon} ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Load all data
+        async function loadAllData() {
+            try {
+                const [students, events, registrations, results] = await Promise.all([
+                    apiCall('/students'),
+                    apiCall('/events'),
+                    apiCall('/registrations'),
+                    apiCall('/results')
+                ]);
+                
+                appData.students = students.data || [];
+                
+                // If backend has events, use them; otherwise use fallback
+                if (events.data && events.data.length > 0) {
+                    appData.events = events.data;
+                } else {
+                    appData.events = fallbackEvents;
+                    console.log('Using fallback events data');
+                }
+                
+                appData.registrations = registrations.data || [];
+                appData.results = results.data || [];
+                
+                // Load payments from localStorage
+                const savedPayments = localStorage.getItem('technova_payments');
+                appData.payments = savedPayments ? JSON.parse(savedPayments) : [];
+                
+                document.getElementById('studentBadge').textContent = appData.students.length;
+                document.getElementById('paymentBadge').textContent = appData.payments.length;
+                
+                renderCurrentView();
+            } catch (error) {
+                console.error('Failed to load data, using fallback:', error);
+                // Use fallback data if API fails
+                appData.events = fallbackEvents;
+                appData.students = [];
+                appData.registrations = [];
+                appData.results = [];
+                renderCurrentView();
+            }
+        }
+
+        // Render functions
+        function renderDashboard() {
+            const liveEvents = appData.events.filter(e => e.Status === 'Live').length;
+            const totalRevenue = appData.payments.reduce((sum, p) => sum + p.amount, 0);
+            const freeEvents = appData.events.filter(e => {
+                const pricing = eventPricing[e.Event_Name];
+                return pricing && pricing.type === 'free';
+            }).length;
+            const paidEvents = appData.events.length - freeEvents;
+            
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card" onclick="showView('events')">
+                    <div class="stat-label">Total Events</div>
+                    <div class="stat-value">${appData.events.length}</div>
+                    <div class="stat-icon">🎯</div>
+                </div>
+                <div class="stat-card" onclick="filterEventsByPrice('free', this)">
+                    <div class="stat-label">Free Events</div>
+                    <div class="stat-value" style="color: #00c48c;">${freeEvents}</div>
+                    <div class="stat-icon">🎁</div>
+                </div>
+                <div class="stat-card" onclick="filterEventsByPrice('paid', this)">
+                    <div class="stat-label">Paid Events</div>
+                    <div class="stat-value" style="color: #ffaa00;">${paidEvents}</div>
+                    <div class="stat-icon">💰</div>
+                </div>
+                <div class="stat-card" onclick="showView('events', null, 'Live')">
+                    <div class="stat-label">Live Now</div>
+                    <div class="stat-value" style="color: #ff3d71;">${liveEvents}</div>
+                    <div class="stat-icon">🔴</div>
+                </div>
+            `;
+            
+            // Popular Events
+            const popularEvents = [...appData.events]
+                .sort((a, b) => (b.Current_Participants || 0) - (a.Current_Participants || 0))
+                .slice(0, 5);
+            
+            document.getElementById('popularEvents').innerHTML = popularEvents.map(ev => {
+                const pricing = eventPricing[ev.Event_Name] || { amount: 300, type: 'paid' };
+                return `
+                    <div class="activity-item">
+                        <div class="activity-icon">🏆</div>
+                        <div class="activity-content">
+                            <div class="activity-title">${ev.Event_Name}</div>
+                            <div class="activity-time">📅 ${new Date(ev.Date).toLocaleDateString()} | ${ev.Current_Participants || 0} / ${ev.Max_Participants || 50} participants | ${pricing.type === 'free' ? '🆓 FREE' : '💰 ₹' + pricing.amount}</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${((ev.Current_Participants || 0) / (ev.Max_Participants || 50)) * 100}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Recent Payments
+            const recentPayments = [...appData.payments].slice(-5).reverse();
+            document.getElementById('recentPayments').innerHTML = recentPayments.map(p => `
+                <div class="activity-item">
+                    <div class="activity-icon">💰</div>
+                    <div class="activity-content">
+                        <div class="activity-title">${p.studentName} - ${p.eventName}</div>
+                        <div class="activity-time">₹${p.amount} | ${p.method} | ${p.date}</div>
+                    </div>
+                </div>
+            `).join('') || '<div class="activity-item">No payments yet</div>';
+        }
+
+        function renderEvents() {
+            let filteredEvents = [...appData.events];
+            
+            // Filter by status
+            if (currentEventFilter !== 'all') {
+                filteredEvents = filteredEvents.filter(e => e.Status === currentEventFilter);
+            }
+            
+            // Filter by price
+            if (currentPriceFilter !== 'all') {
+                filteredEvents = filteredEvents.filter(e => {
+                    const pricing = eventPricing[e.Event_Name] || { type: 'paid' };
+                    return pricing.type === currentPriceFilter;
+                });
+            }
+            
+            const freeCount = filteredEvents.filter(e => {
+                const pricing = eventPricing[e.Event_Name];
+                return pricing && pricing.type === 'free';
+            }).length;
+            const paidCount = filteredEvents.length - freeCount;
+            
+            document.getElementById('eventsCount').innerHTML = `${filteredEvents.length} EVENTS (${freeCount} FREE, ${paidCount} PAID)`;
+            
+            document.getElementById('eventsGrid').innerHTML = filteredEvents.map(ev => {
+                const fillPercentage = ((ev.Current_Participants || 0) / (ev.Max_Participants || 50)) * 100;
+                const pricing = eventPricing[ev.Event_Name] || { amount: 300, type: 'paid' };
+                const isFull = ev.Current_Participants >= ev.Max_Participants;
+                const isLive = ev.Status === 'Live';
+                const isFree = pricing.type === 'free';
+                
+                return `
+                    <div class="event-card">
+                        <div class="event-category">
+                            <span class="status-badge status-${ev.Status.toLowerCase()}">${ev.Status}</span>
+                            <span style="color: var(--accent);">${ev.Event_Type}</span>
+                        </div>
+                        <div class="event-card-title">${ev.Event_Name}</div>
+                        <div class="event-meta">
+                            <span>📅 ${new Date(ev.Date).toLocaleDateString()}</span>
+                            <span>📍 ${ev.Venue || 'TBA'}</span>
+                            <span>👥 ${ev.Current_Participants || 0}/${ev.Max_Participants || 50}</span>
+                        </div>
+                        <div class="event-price ${isFree ? 'free' : 'paid'}">
+                            ${isFree ? '🆓 FREE REGISTRATION' : '💰 Registration Fee: ₹' + pricing.amount}
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${fillPercentage}%; background: ${fillPercentage > 80 ? '#ff3d71' : '#00e5ff'}"></div>
+                        </div>
+                        <div class="event-footer">
+                            <div class="prize-tag">${ev.Prize || 'Certificate'}</div>
+                            ${isLive && !isFull ? 
+                                (isFree ? 
+                                    `<button class="register-btn free" onclick="openFreeRegisterModal(${ev.Event_ID}, '${ev.Event_Name}', '${ev.Date}')">🎉 Register Free</button>` :
+                                    `<button class="register-btn paid" onclick="openPaymentModal(${ev.Event_ID}, '${ev.Event_Name}', ${pricing.amount}, '${ev.Date}')">💰 Register & Pay ₹${pricing.amount}</button>`
+                                ) : 
+                                `<button class="register-btn" disabled style="background: #5a8a9f;">${isFull ? 'Event Full' : 'Registration Closed'}</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderStudents() {
+            document.getElementById('studentCount').innerHTML = `${appData.students.length} STUDENTS`;
+            document.getElementById('studentsTbody').innerHTML = appData.students.map(s => `
+                <tr>
+                    <td class="td-mono">${s.Student_ID}</td>
+                    <td><strong>${s.Name}</strong><br><small style="color: var(--muted);">${s.Email}</small></td>
+                    <td>${s.College}</td>
+                    <td>${s.Department || '-'}</td>
+                    <td>${s.Email}</td>
+                    <td>${s.Phone || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderRegistrations() {
+            const registrationsWithPayment = appData.registrations.map(reg => {
+                const payment = appData.payments.find(p => p.studentEmail === reg.Email && p.eventName === reg.Event_Name);
+                const pricing = eventPricing[reg.Event_Name] || { amount: 300, type: 'paid' };
+                const isFree = pricing.type === 'free';
+                const event = appData.events.find(e => e.Event_Name === reg.Event_Name);
+                return { 
+                    ...reg, 
+                    paymentStatus: isFree ? 'Free' : (payment ? 'Paid' : 'Pending'),
+                    amount: isFree ? 'FREE' : (payment?.amount || pricing.amount),
+                    eventDate: event ? new Date(event.Date).toLocaleDateString() : 'TBA',
+                    registrationDate: reg.Registration_Date || 'N/A'
+                };
+            });
+            
+            document.getElementById('regCount').innerHTML = `${registrationsWithPayment.length} REGISTRATIONS`;
+            document.getElementById('registrationsTbody').innerHTML = registrationsWithPayment.map(reg => `
+                <tr>
+                    <td class="td-mono">REG${reg.Registration_ID}</td>
+                    <td><strong>${reg.Name}</strong></td>
+                    <td>${reg.College}</td>
+                    <td>${reg.Department || '-'}</td>
+                    <td style="color: var(--accent);">${reg.Event_Name}</td>
+                    <td class="td-mono">${reg.eventDate}</td>
+                    <td class="td-mono">${reg.registrationDate}</td>
+                    <td>${reg.amount === 'FREE' ? '🆓 FREE' : '₹' + reg.amount}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPayments() {
+            document.getElementById('paymentCount').innerHTML = `${appData.payments.length} TRANSACTIONS`;
+            document.getElementById('paymentsTbody').innerHTML = appData.payments.map(p => `
+                <tr>
+                    <td class="td-mono">${p.transactionId}</td>
+                    <td><strong>${p.studentName}</strong><br><small>${p.studentEmail}</small></td>
+                    <td>${p.eventName}</td>
+                    <td style="color: var(--accent3);">₹${p.amount}</td>
+                    <td>${p.method}</td>
+                    <td><span class="status-badge status-paid">Success</span></td>
+                    <td class="td-mono">${p.date}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderResults() {
+            const grouped = {};
+            appData.results.forEach(r => {
+                if (!grouped[r.Event_Name]) grouped[r.Event_Name] = [];
+                grouped[r.Event_Name].push(r);
+            });
+            
+            document.getElementById('leaderboard').innerHTML = Object.keys(grouped).map(eventName => `
+                <div style="margin-bottom: 32px;">
+                    <h3 style="color: var(--accent); margin-bottom: 16px; font-family: 'Bebas Neue', sans-serif; font-size: 24px;">🏆 ${eventName}</h3>
+                    ${grouped[eventName].map(r => `
+                        <div class="rank-item ${r.Position === '1st' ? 'gold' : r.Position === '2nd' ? 'silver' : 'bronze'}">
+                            <div class="rank-num">${r.Position}</div>
+                            <div>
+                                <div class="rank-name">${r.Name}</div>
+                                <div class="rank-college">${r.College}</div>
+                            </div>
+                            <div class="rank-event">Score: ${r.Score || 'N/A'}</div>
+                            <div></div>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('') || '<div class="empty-state">No results declared yet</div>';
+        }
+
+        function renderCurrentView() {
+            const views = {
+                dashboard: renderDashboard,
+                events: renderEvents,
+                students: renderStudents,
+                registrations: renderRegistrations,
+                payments: renderPayments,
+                results: renderResults
+            };
+            
+            if (views[currentView]) {
+                views[currentView]();
+            }
+        }
+
+        // Free Registration Functions
+        function openFreeRegisterModal(eventId, eventName, eventDate) {
+            selectedEventForRegistration = { id: eventId, name: eventName, amount: 0, isFree: true, date: eventDate };
+            document.getElementById('freeEventName').textContent = eventName;
+            document.getElementById('freeEventDate').textContent = new Date(eventDate).toLocaleDateString();
+            document.getElementById('freeStudentName').value = '';
+            document.getElementById('freeEmail').value = '';
+            document.getElementById('freeCollege').value = '';
+            document.getElementById('freeDepartment').value = '';
+            document.getElementById('freePhone').value = '';
+            document.getElementById('freeRegistrationDate').value = today;
+            openModal('freeRegisterModal');
+        }
+
+        async function processFreeRegistration() {
+            const studentName = document.getElementById('freeStudentName').value;
+            const email = document.getElementById('freeEmail').value;
+            const college = document.getElementById('freeCollege').value;
+            const department = document.getElementById('freeDepartment').value;
+            const phone = document.getElementById('freePhone').value;
+            const registrationDate = document.getElementById('freeRegistrationDate').value;
+            
+            if (!studentName || !email || !college || !department) {
+                toast('Please fill all required fields (Name, Email, College, Department)', '⚠️');
+                return;
+            }
+            
+            if (!registrationDate) {
+                toast('Please select registration date', '⚠️');
+                return;
+            }
+            
+            try {
+                const studentData = {
+                    Name: studentName,
+                    Email: email,
+                    College: college,
+                    Department: department,
+                    Phone: phone,
+                    Registration_Date: registrationDate
+                };
+                
+                const studentResult = await apiCall('/students', 'POST', studentData);
+                
+                if (studentResult.success) {
+                    const registrationData = {
+                        Student_ID: studentResult.id,
+                        Event_ID: selectedEventForRegistration.id,
+                        Registration_Date: registrationDate
+                    };
+                    await apiCall('/registrations', 'POST', registrationData);
+                    
+                    currentReceipt = {
+                        transactionId: 'FREE' + Date.now(),
+                        studentName: studentName,
+                        studentEmail: email,
+                        studentCollege: college,
+                        studentDepartment: department,
+                        eventName: selectedEventForRegistration.name,
+                        eventDate: selectedEventForRegistration.date,
+                        registrationDate: registrationDate,
+                        amount: 0,
+                        method: 'Free Registration',
+                        date: new Date().toLocaleString()
+                    };
+                    
+                    document.getElementById('receiptContent').innerHTML = `
+                        <h4>TECHNOVA 2026</h4>
+                        <p><strong>Registration ID:</strong> ${currentReceipt.transactionId}</p>
+                        <p><strong>Event:</strong> ${selectedEventForRegistration.name}</p>
+                        <p><strong>Event Date:</strong> ${new Date(selectedEventForRegistration.date).toLocaleDateString()}</p>
+                        <p><strong>Registration Date:</strong> ${new Date(registrationDate).toLocaleDateString()}</p>
+                        <p><strong>Amount:</strong> 🆓 FREE</p>
+                        <p><strong>Student Name:</strong> ${studentName}</p>
+                        <p><strong>Email:</strong> ${email}</p>
+                        <p><strong>College:</strong> ${college}</p>
+                        <p><strong>Department:</strong> ${department}</p>
+                        <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+                        <hr>
+                        <p style="text-align: center;">Thank you for registering! See you at the event.</p>
+                    `;
+                    
+                    closeModal('freeRegisterModal');
+                    openModal('successModal');
+                    toast(`Successfully registered for ${selectedEventForRegistration.name}!`, '🎉');
+                    loadAllData();
+                }
+            } catch (error) {
+                toast('Registration failed. Please try again.', '❌');
+            }
+        }
+
+        // Paid Registration Functions
+        function openPaymentModal(eventId, eventName, amount, eventDate) {
+            selectedEventForRegistration = { id: eventId, name: eventName, amount: amount, isFree: false, date: eventDate };
+            document.getElementById('paymentEventName').textContent = eventName;
+            document.getElementById('paymentEventDate').textContent = new Date(eventDate).toLocaleDateString();
+            document.getElementById('paymentAmount').textContent = `₹${amount}`;
+            document.getElementById('paymentStudentName').value = '';
+            document.getElementById('paymentEmail').value = '';
+            document.getElementById('paymentCollege').value = '';
+            document.getElementById('paymentDepartment').value = '';
+            document.getElementById('paymentPhone').value = '';
+            document.getElementById('paymentRegistrationDate').value = today;
+            selectPaymentMethod('card');
+            openModal('paymentModal');
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            document.querySelector(`.payment-method[data-method="${method}"]`).classList.add('selected');
+            
+            const detailsDiv = document.getElementById('paymentDetails');
+            if (method === 'card') {
+                detailsDiv.innerHTML = `
+                    <div class="form-row">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-row">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY">
+                    </div>
+                    <div class="form-row">
+                        <label>CVV</label>
+                        <input type="password" placeholder="123">
+                    </div>
+                `;
+            } else if (method === 'upi') {
+                detailsDiv.innerHTML = `
+                    <div class="form-row">
+                        <label>UPI ID</label>
+                        <input type="text" placeholder="username@upi">
+                    </div>
+                `;
+            } else {
+                detailsDiv.innerHTML = `
+                    <div class="form-row">
+                        <label>Select Bank</label>
+                        <select>
+                            <option>SBI</option>
+                            <option>HDFC</option>
+                            <option>ICICI</option>
+                            <option>Axis</option>
+                        </select>
+                    </div>
+                `;
+            }
+        }
+
+        async function processPayment() {
+            const studentName = document.getElementById('paymentStudentName').value;
+            const email = document.getElementById('paymentEmail').value;
+            const college = document.getElementById('paymentCollege').value;
+            const department = document.getElementById('paymentDepartment').value;
+            const phone = document.getElementById('paymentPhone').value;
+            const registrationDate = document.getElementById('paymentRegistrationDate').value;
+            
+            if (!studentName || !email || !college || !department) {
+                toast('Please fill all required fields (Name, Email, College, Department)', '⚠️');
+                return;
+            }
+            
+            if (!registrationDate) {
+                toast('Please select registration date', '⚠️');
+                return;
+            }
+            
+            const transactionId = 'TXN' + Date.now() + Math.floor(Math.random() * 1000);
+            
+            const payment = {
+                transactionId: transactionId,
+                studentName: studentName,
+                studentEmail: email,
+                studentCollege: college,
+                studentDepartment: department,
+                studentPhone: phone,
+                eventId: selectedEventForRegistration.id,
+                eventName: selectedEventForRegistration.name,
+                eventDate: selectedEventForRegistration.date,
+                registrationDate: registrationDate,
+                amount: selectedEventForRegistration.amount,
+                method: selectedPaymentMethod,
+                date: new Date().toLocaleString(),
+                status: 'Success'
+            };
+            
+            appData.payments.push(payment);
+            localStorage.setItem('technova_payments', JSON.stringify(appData.payments));
+            
+            const studentData = {
+                Name: studentName,
+                Email: email,
+                College: college,
+                Department: department,
+                Phone: phone,
+                Registration_Date: registrationDate
+            };
+            
+            try {
+                const studentResult = await apiCall('/students', 'POST', studentData);
+                
+                if (studentResult.success) {
+                    const registrationData = {
+                        Student_ID: studentResult.id,
+                        Event_ID: selectedEventForRegistration.id,
+                        Registration_Date: registrationDate
+                    };
+                    await apiCall('/registrations', 'POST', registrationData);
+                }
+                
+                currentReceipt = payment;
+                document.getElementById('receiptContent').innerHTML = `
+                    <h4>TECHNOVA 2026</h4>
+                    <p><strong>Transaction ID:</strong> ${transactionId}</p>
+                    <p><strong>Event:</strong> ${selectedEventForRegistration.name}</p>
+                    <p><strong>Event Date:</strong> ${new Date(selectedEventForRegistration.date).toLocaleDateString()}</p>
+                    <p><strong>Registration Date:</strong> ${new Date(registrationDate).toLocaleDateString()}</p>
+                    <p><strong>Amount Paid:</strong> ₹${selectedEventForRegistration.amount}</p>
+                    <p><strong>Payment Method:</strong> ${selectedPaymentMethod}</p>
+                    <p><strong>Student Name:</strong> ${studentName}</p>
+                    <p><strong>Email:</strong> ${email}</p>
+                    <p><strong>College:</strong> ${college}</p>
+                    <p><strong>Department:</strong> ${department}</p>
+                    <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
+                    <p><strong>Payment Date:</strong> ${new Date().toLocaleString()}</p>
+                    <hr>
+                    <p style="text-align: center;">Thank you for registering!</p>
+                `;
+                
+                closeModal('paymentModal');
+                openModal('successModal');
+                toast(`Successfully registered for ${selectedEventForRegistration.name}!`, '✅');
+                loadAllData();
+            } catch (error) {
+                toast('Payment failed. Please try again.', '❌');
+            }
+        }
+
+        function downloadReceipt() {
+            if (!currentReceipt) return;
+            
+            const receiptHTML = `
+                <html>
+                <head>
+                    <title>Registration Confirmation - TECHNOVA 2026</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 40px; }
+                        .receipt { max-width: 600px; margin: 0 auto; border: 2px solid #00e5ff; padding: 20px; border-radius: 10px; }
+                        h1 { color: #00e5ff; }
+                        .details { margin: 20px 0; }
+                        .details p { margin: 10px 0; }
+                        .footer { text-align: center; margin-top: 30px; color: #666; }
+                    </style>
+                </head>
+                <body>
+                    <div class="receipt">
+                        <h1>TECHNOVA 2026</h1>
+                        <h3>Registration Confirmation</h3>
+                        <div class="details">
+                            <p><strong>Registration ID:</strong> ${currentReceipt.transactionId}</p>
+                            <p><strong>Event:</strong> ${currentReceipt.eventName}</p>
+                            <p><strong>Event Date:</strong> ${currentReceipt.eventDate ? new Date(currentReceipt.eventDate).toLocaleDateString() : 'TBA'}</p>
+                            <p><strong>Registration Date:</strong> ${currentReceipt.registrationDate ? new Date(currentReceipt.registrationDate).toLocaleDateString() : 'N/A'}</p>
+                            <p><strong>Amount:</strong> ${currentReceipt.amount === 0 ? '🆓 FREE' : '₹' + currentReceipt.amount}</p>
+                            ${currentReceipt.method ? `<p><strong>Payment Method:</strong> ${currentReceipt.method}</p>` : ''}
+                            <p><strong>Student Name:</strong> ${currentReceipt.studentName}</p>
+                            <p><strong>Email:</strong> ${currentReceipt.studentEmail}</p>
+                            <p><strong>College:</strong> ${currentReceipt.studentCollege}</p>
+                            <p><strong>Department:</strong> ${currentReceipt.studentDepartment || 'Not specified'}</p>
+                            <p><strong>Date:</strong> ${currentReceipt.date}</p>
+                        </div>
+                        <div class="footer">
+                            <p>Thank you for registering at TECHNOVA 2026!</p>
+                            <p>This is a system generated confirmation.</p>
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            const blob = new Blob([receiptHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `TECHNOVA_Confirmation_${currentReceipt.transactionId}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('Confirmation downloaded!', '📥');
+        }
+
+        // Filter functions
+        function filterEventsByStatus(status, element) {
+            currentEventFilter = status;
+            currentPriceFilter = 'all';
+            document.querySelectorAll('#view-events .filter-chip').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+            renderEvents();
+        }
+
+        function filterEventsByPrice(priceType, element) {
+            currentPriceFilter = priceType;
+            currentEventFilter = 'all';
+            document.querySelectorAll('#view-events .filter-chip').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+            renderEvents();
+        }
+
+        // Navigation
+        function showView(viewName, element, filterStatus = null, priceFilter = null) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+            
+            if (element) {
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                element.classList.add('active');
+            }
+            
+            document.getElementById('pageTitle').textContent = viewName.toUpperCase();
+            currentView = viewName;
+            
+            if (viewName === 'events') {
+                if (filterStatus) {
+                    currentEventFilter = filterStatus;
+                    currentPriceFilter = 'all';
+                } else if (priceFilter) {
+                    currentPriceFilter = priceFilter;
+                    currentEventFilter = 'all';
+                }
+                setTimeout(() => {
+                    renderEvents();
+                }, 100);
+            } else {
+                renderCurrentView();
+            }
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Search handler
+        document.getElementById('globalSearch').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            if (currentView === 'events') {
+                const filtered = appData.events.filter(ev => 
+                    ev.Event_Name.toLowerCase().includes(searchTerm) ||
+                    ev.Event_Type.toLowerCase().includes(searchTerm)
+                );
+                document.getElementById('eventsGrid').innerHTML = filtered.map(ev => {
+                    const fillPercentage = ((ev.Current_Participants || 0) / (ev.Max_Participants || 50)) * 100;
+                    const pricing = eventPricing[ev.Event_Name] || { amount: 300, type: 'paid' };
+                    const isFree = pricing.type === 'free';
+                    return `
+                        <div class="event-card">
+                            <div class="event-category">
+                                <span class="status-badge status-${ev.Status.toLowerCase()}">${ev.Status}</span>
+                                <span style="color: var(--accent);">${ev.Event_Type}</span>
+                            </div>
+                            <div class="event-card-title">${ev.Event_Name}</div>
+                            <div class="event-meta">
+                                <span>📅 ${new Date(ev.Date).toLocaleDateString()}</span>
+                                <span>📍 ${ev.Venue || 'TBA'}</span>
+                                <span>👥 ${ev.Current_Participants || 0}/${ev.Max_Participants || 50}</span>
+                            </div>
+                            <div class="event-price ${isFree ? 'free' : 'paid'}">
+                                ${isFree ? '🆓 FREE REGISTRATION' : '💰 Registration Fee: ₹' + pricing.amount}
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${fillPercentage}%"></div>
+                            </div>
+                            <div class="event-footer">
+                                <div class="prize-tag">${ev.Prize || 'Certificate'}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join();
+            }
+        });
+
+        // Event listeners
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const view = item.dataset.view;
+                if (view) showView(view, item);
+            });
+        });
+
+        // Load initial data
+        loadAllData();
+        
+        // Refresh data every 30 seconds
+        setInterval(loadAllData, 30000);
+    </script>
+</body>
+</html>
