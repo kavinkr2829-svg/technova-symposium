@@ -1187,7 +1187,8 @@
 
     <script>
         // API Configuration
-        const API_BASE_URL = 'http://localhost:5001/api';
+        const API_BASE_URL = location.hostname.endsWith('github.io') ? 'https://technova-symposium.onrender.com/api'
+            : ['localhost', '127.0.0.1', ''].includes(location.hostname) ? 'http://localhost:5001/api' : '/api';
 
         // Global state
         let appData = {
